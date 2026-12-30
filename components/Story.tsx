@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import QuakeStage from "./QuakeStage";
 import { batlowCss } from "@/lib/batlow";
 import { chapterT, type ChapterId } from "@/lib/chapters";
+import { CV } from "@/lib/content";
 import type { Scene } from "@/lib/stage";
 import type { Quake, summarise } from "@/lib/stats";
 
@@ -48,6 +49,9 @@ export default function Story({ quakes, summary }: Props) {
             </a>
             <a className="text-link" href="#work">
               Skip to the projects
+            </a>
+            <a className="text-link" href={CV}>
+              CV (PDF)
             </a>
           </div>
           <p className="caption">
@@ -233,8 +237,10 @@ export default function Story({ quakes, summary }: Props) {
         const rect = item.getBoundingClientRect();
         const pin = item.firstElementChild as HTMLElement;
         const top = pin.getBoundingClientRect().top;
-        const away = Math.max(0, Math.abs(top) / vh - 0.03) / 0.24;
-        const opacity = Math.max(0, 1 - away);
+        const away = Math.max(0, Math.abs(top) / vh - 0.02) / 0.15;
+        // The last text has no successor, so it scrolls out with its chart.
+        const last = i === items.length - 1 && top < 0;
+        const opacity = last ? 1 : Math.max(0, 1 - away);
         pin.style.opacity = String(opacity);
         pin.classList.toggle("off", opacity < 0.3);
 

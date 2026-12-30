@@ -1,5 +1,8 @@
 const GITHUB = "https://github.com/mischhart-bsc";
 
+/** Built from cv/cv.html. */
+export const CV = "/mischa-hartmann-cv.pdf";
+
 export type Project = {
   title: string;
   /** The one thing worth remembering about the project. */
@@ -133,6 +136,7 @@ export const education = [
 /** The first entry is shown as the main button. */
 export const links = [
   { label: "mischa.hartmann@ikmail.com", href: "mailto:mischa.hartmann@ikmail.com" },
+  { label: "CV (PDF)", href: CV },
   { label: "GitHub", href: GITHUB },
   { label: "data.world", href: "https://data.world/mischhart-bsc/" },
 ];

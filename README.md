@@ -2,7 +2,7 @@
 
 My personal portfolio, built with Next.js. Instead of a list of skills, it tells one real data investigation from the first question to an answer that holds up. The same 782 dots run through the whole story: they form a map, a histogram, a bell curve and, in the end, evidence against their own dataset.
 
-**[Live demo](https://mischahartmann.vercel.app)** · A version with a database, built with Django, is in [`django-portfolio`](https://github.com/mischhart-bsc/django-portfolio).
+**[Live demo](https://mischahartmann.vercel.app)** · **[CV (PDF)](public/mischa-hartmann-cv.pdf)** · A version with a database, built with Django, is in [`django-portfolio`](https://github.com/mischhart-bsc/django-portfolio).
 
 <p align="center">
   <img src="screenshots/01_start.png" width="90%" alt="Start page: earthquakes strike in chronological order and trace the edges of the tectonic plates">
@@ -19,7 +19,7 @@ My personal portfolio, built with Next.js. Instead of a list of skills, it tells
 | **Programming** | Dijkstra and A* search the same maze. | Move the goal, draw walls, use the arrow keys |
 | **Learning** | A neural network trains in the browser. | Choose a pattern, add points |
 | **Work** | Projects, and where each tool was used. | |
-| **About** | Portrait, education, links. | |
+| **About** | Portrait, education, CV, links. | |
 
 The former pages `/about`, `/experience` and `/projects` redirect to their chapter.
 

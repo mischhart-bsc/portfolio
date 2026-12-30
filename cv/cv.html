@@ -1,0 +1,167 @@
+<!doctype html>
+<!--
+  Source of public/mischa-hartmann-cv.pdf.
+  To update: edit this file, open it in Chrome, print to PDF
+  (A4, no margins, background graphics on, no headers and footers).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mischa Hartmann, CV</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=STIX+Two+Text:wght@400;600&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        color: #011959;
+        font: 10.4pt/1.42 "STIX Two Text", serif;
+        height: 297mm;
+        padding: 15mm 18mm 0;
+        width: 210mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: inherit; text-decoration-thickness: 0.5pt; text-underline-offset: 2pt; }
+      h1, h2, h3, .when, dt { font-family: Archivo, sans-serif; }
+      h1 { font-size: 29pt; font-stretch: 118%; font-weight: 650; letter-spacing: -0.02em; line-height: 1; }
+      .role { font-size: 13pt; margin-top: 2mm; }
+      .contact { display: flex; gap: 6mm; list-style: none; margin-top: 2.5mm; }
+      .scale { display: block; height: 1.6mm; margin: 5mm 0 0; width: 100%; }
+      section { display: grid; grid-template-columns: 31mm 1fr; margin-top: 6mm; }
+      h2 { font-size: 10.5pt; font-weight: 650; line-height: 1.4; }
+      h3 { font-size: 9.8pt; font-weight: 600; line-height: 1.45; }
+      .row { display: grid; grid-template-columns: 1fr auto; column-gap: 6mm; }
+      .row + .row { margin-top: 2.4mm; }
+      .row p { grid-column: 1 / -1; }
+      .when { font-size: 9pt; }
+      dl { display: grid; grid-template-columns: 31mm 1fr; row-gap: 0.9mm; }
+      dt { font-size: 9.3pt; font-weight: 600; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Mischa Hartmann</h1>
+      <p class="role">Data science and AI student</p>
+      <ul class="contact">
+        <li><a href="mailto:mischa.hartmann@ikmail.com">mischa.hartmann@ikmail.com</a></li>
+        <li><a href="https://mischahartmann.vercel.app">mischahartmann.vercel.app</a></li>
+        <li><a href="https://github.com/mischhart-bsc">github.com/mischhart-bsc</a></li>
+        <li>Switzerland</li>
+      </ul>
+      <svg class="scale" viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="batlow"><stop offset="0" stop-color="rgb(1 25 89)" /><stop offset="0.0625" stop-color="rgb(13 49 93)" /><stop offset="0.125" stop-color="rgb(17 67 96)" /><stop offset="0.1875" stop-color="rgb(23 82 98)" /><stop offset="0.25" stop-color="rgb(34 96 97)" /><stop offset="0.3125" stop-color="rgb(53 106 89)" /><stop offset="0.375" stop-color="rgb(77 115 77)" /><stop offset="0.4375" stop-color="rgb(102 123 62)" /><stop offset="0.5" stop-color="rgb(130 130 50)" /><stop offset="0.5625" stop-color="rgb(160 137 43)" /><stop offset="0.625" stop-color="rgb(191 144 53)" /><stop offset="0.6875" stop-color="rgb(220 149 76)" /><stop offset="0.75" stop-color="rgb(241 157 108)" /><stop offset="0.8125" stop-color="rgb(252 168 145)" /><stop offset="0.875" stop-color="rgb(253 180 180)" /><stop offset="0.9375" stop-color="rgb(252 191 214)" /><stop offset="1" stop-color="rgb(250 204 250)" /></linearGradient></defs>
+        <rect width="100" height="1" fill="url(#batlow)" />
+      </svg>
+    </header>
+
+    <section>
+      <h2>Goal</h2>
+      <p>
+        I am looking for a part-time position as a data scientist alongside my studies. I am most
+        interested in machine learning, deep learning and high-performance computing.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div>
+        <div class="row">
+          <h3>BSc Data Science and AI, FHNW (Brugg-Windisch)</h3>
+          <span class="when">2025 to present</span>
+          <p>Machine learning, databases and statistical modelling.</p>
+        </div>
+        <div class="row">
+          <h3>Mathematics (BSc programme), ETH Zurich</h3>
+          <span class="when">2023 to 2025</span>
+          <p>Analysis, algebra and algorithmic thinking.</p>
+        </div>
+        <div class="row">
+          <h3>Matura, Kantonsschule Solothurn</h3>
+          <span class="when">2018 to 2022</span>
+          <p>Focus on mathematics and physics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div>
+        <div class="row">
+          <h3><a href="https://github.com/mischhart-bsc/banking-machine-learning">Credit card affinity model</a></h3>
+          <span class="when">Python, CatBoost, SHAP</span>
+          <p>
+            Ranks bank customers by how likely they are to buy a credit card, from over a million
+            transactions. Test AUC 0.89. The top 10% of the list holds 3.5 times as many buyers as
+            a random selection.
+          </p>
+        </div>
+        <div class="row">
+          <h3><a href="https://github.com/mischhart-bsc/machine-learning">Machine learning from scratch</a></h3>
+          <span class="when">Python, NumPy, scikit-learn</span>
+          <p>
+            Ridge regression, kNN, a neural network with backpropagation, PCA and K-Means, written
+            by hand and compared with standard libraries. Data includes 790,000 solar spectra from
+            NASA's IRIS mission.
+          </p>
+        </div>
+        <div class="row">
+          <h3><a href="https://github.com/mischhart-bsc/seismic-tsunami-risk-assessment">Seismic and tsunami risk assessment</a></h3>
+          <span class="when">Python, GeoPandas, Matplotlib</span>
+          <p>
+            Maps and statistics for 782 large earthquakes. Showed that the strongest correlation
+            was a data artefact, and that a model score of AUC 0.96 was inflated by leakage.
+          </p>
+        </div>
+        <div class="row">
+          <h3><a href="https://github.com/mischhart-bsc/covid-19-spread-world-map">COVID-19 spread world map</a></h3>
+          <span class="when">Python, Dash, Plotly</span>
+          <p>
+            Interactive dashboard for half a million daily WHO records from 2020 to 2026, with
+            palettes for different kinds of colour vision.
+          </p>
+        </div>
+        <div class="row">
+          <h3><a href="https://github.com/mischhart-bsc/pacman-search-optimization">Pacman search optimisation</a></h3>
+          <span class="when">Python, pytest</span>
+          <p>
+            Binary heap, Dijkstra and A* written from scratch for the ghosts of an open-source
+            Pacman. A* searches 3.6 times fewer tiles than Dijkstra.
+          </p>
+        </div>
+        <div class="row">
+          <h3><a href="https://github.com/mischhart-bsc/agentic_ai">Agent for exploratory data analysis</a></h3>
+          <span class="when">Python, Docker, Ollama</span>
+          <p>Team project: a local language model that writes analysis code and runs it in a sandbox.</p>
+        </div>
+        <div class="row">
+          <h3>Seismic signal processing</h3>
+          <p>Sampling, correlation and Wiener filtering of an earthquake record.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl>
+        <dt>Programming</dt>
+        <dd>Python, R, C++, SQL, TypeScript</dd>
+        <dt>Data and ML</dt>
+        <dd>NumPy, pandas, scikit-learn, CatBoost, data preparation, algorithms</dd>
+        <dt>Visualisation</dt>
+        <dd>Matplotlib, Plotly, Dash, GeoPandas, ggplot2</dd>
+        <dt>Databases</dt>
+        <dd>MySQL, MongoDB, Neo4j</dd>
+        <dt>Web and tools</dt>
+        <dd>Next.js, React, Django, Docker, Git, Jupyter</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>German (native), English (fluent), French (basic)</p>
+    </section>
+  </body>
+</html>
