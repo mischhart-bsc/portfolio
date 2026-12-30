@@ -1,100 +1,61 @@
-# Portfolio Website (Next.js)
+# Portfolio: a story in 782 earthquakes
 
-My personal portfolio, version 1: a fast, minimal site with a home page, an about timeline, a skills overview, a project gallery and a small blog. It is built with Next.js and Tailwind CSS and every page is rendered to static HTML at build time.
+My personal portfolio, built with Next.js. Instead of a list of skills, it tells one real data investigation from the first question to an answer that holds up. The same 782 dots run through the whole story: they form a map, a histogram, a bell curve and, in the end, evidence against their own dataset.
 
-**[Live demo](https://my-portfolio-five-xi-13.vercel.app)** · The second version, built with Django and a database, is in [`django-portfolio`](https://github.com/mischhart-bsc/django-portfolio).
-
-<p>
-  <img src="https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white" alt="Next.js">
-  <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB" alt="React">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
-  <img src="https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white" alt="Vercel">
-</p>
+**[Live demo](https://my-portfolio-five-xi-13.vercel.app)** · A version with a database, built with Django, is in [`django-portfolio`](https://github.com/mischhart-bsc/django-portfolio).
 
 <p align="center">
-  <img src="screenshots/01_home.png" width="90%" alt="Home page with the headline 'Hi, I'm Mischa Hartmann' and two buttons">
+  <img src="screenshots/01_start.png" width="90%" alt="Start page: earthquakes strike in chronological order and trace the edges of the tectonic plates">
 </p>
 
-## Pages
+## Chapters
 
-| Page | URL | Content |
+| Chapter | What happens | What you can do |
 |---|---|---|
-| **Home** | `/` | Headline, a one-line pitch and buttons to the projects and the about page. |
-| **About** | `/about` | A portrait next to a timeline of my education. |
-| **Experience** | `/experience` | Eight skill cards (Python, C++, R, SQL, MongoDB, Neo4j, Data Visualization, Website Building), each with a description and tags. |
-| **Projects** | `/projects` | Four project cards with a short description and technology tags. |
-| **Blog** | `/blog` | A list of posts. It currently holds one post, at `/blog/motivation-letter`. |
+| **Start** | 782 earthquakes strike in the order they happened. No coastline is drawn. | Hover a dot, play it again |
+| **Argument** | The same dots without any order. | |
+| **Mathematics** | A histogram of magnitudes, then the central limit theorem. | Choose the sample size, draw again |
+| **Statistics** | The strongest correlation turns out to be a data artefact. | Hover, open the numbers as tables |
+| **Programming** | Dijkstra and A* search the same maze. | Move the goal, draw walls, use the arrow keys |
+| **Learning** | A neural network trains in the browser. | Choose a pattern, add points |
+| **Work** | Projects, and where each tool was used. | |
+| **About** | Portrait, education, links. | |
 
-The navigation bar highlights the page you are on. The cards lift slightly on hover.
+Writing lives at `/blog`. The former pages `/about`, `/experience` and `/projects` redirect to their chapter.
 
-### About
+| | |
+|---|---|
+| <img src="screenshots/02_mathematics.png" alt="Averages of 30 earthquakes form a bell curve"> | <img src="screenshots/03_statistics.png" alt="Earthquakes per year: no tsunami label exists before 2013"> |
+| <img src="screenshots/04_programming.png" alt="Two mazes side by side, A* searches far fewer tiles than Dijkstra"> | <img src="screenshots/05_learning.png" alt="Decision regions and loss curve of a small neural network"> |
 
-<p align="center">
-  <img src="screenshots/02_about.png" width="90%" alt="About page with a portrait and a three-step education timeline">
-</p>
+## Colour
 
-### Experience
-
-<p align="center">
-  <img src="screenshots/03_experience.png" width="90%" alt="Experience page with skill cards for Python, C++, R and SQL">
-</p>
-
-### Projects
-
-<p align="center">
-  <img src="screenshots/04_projects.png" width="90%" alt="Projects page with four project cards and technology tags">
-</p>
+All colours come from [batlow](https://www.fabiocrameri.ch/batlow/) by Fabio Crameri, a perceptually uniform scale made for Earth science that stays readable with colour-vision deficiency. Every chapter owns one position on the scale, so the page moves from dark to light as the answer gets clearer. The bar in the header is the legend, the navigation and the progress indicator in one. Text is always the light or the dark ink with a contrast of at least 5:1 on its chapter colour, and charts also use shape (filled or hollow, circle or square), never colour alone.
 
 ## How it is built
 
-- **Next.js App Router.** Each page is a folder under `app/` with a `page.tsx`. A shared `layout.tsx` adds the navigation bar to every page.
-- **Three small components.** `Navbar` (active link via `usePathname`), `Container` (centred column, max width 56 rem) and `ProjectCard` (title, description, tags, link). The projects and the skills pages both use `ProjectCard`.
-- **Content as data.** The skills, projects and timeline entries are plain arrays at the top of each page file and are rendered with `map`. To add a project, add one object to the array in `app/projects/page.tsx`.
-- **Styling.** Tailwind CSS 4 utility classes, no custom component CSS.
-- **Static output.** `next build` prerenders all seven routes as static content, so the site can be hosted on Vercel or any other platform that supports Next.js.
+- **Next.js App Router, TypeScript, Canvas 2D.** No chart or animation library. Every page is prerendered to static HTML.
+- **`lib/`** holds the logic without any UI: statistics, chart layouts, the heap with both searches, and the network with backpropagation.
+- **`components/`** holds the interactive parts: `Story` (scroll logic), `QuakeStage` (dots), `SearchLab`, `NetworkLab`, `Header` and `Strata`.
+- **`lib/content.ts`** holds projects, tools and education. To add a project, add one object there.
+- **The numbers in the story are computed from the data** at build time. The model scores (AUC) and benchmark results are quoted from the linked projects.
+- **Reduced motion** is respected: dots jump to their place and nothing plays by itself.
+
+The earthquake data comes from my [seismic project](https://github.com/mischhart-bsc/seismic-tsunami-risk-assessment) (source: [Global Earthquake-Tsunami Risk Assessment Dataset](https://www.kaggle.com/datasets/ahmeduzaki/global-earthquake-tsunami-risk-assessment-dataset)). `node scripts/build-quakes.mjs` rebuilds `data/quakes.json`.
 
 ## Run it yourself
 
-You need Node.js 20.9 or newer.
+You need Node.js 22.18 or newer for the tests, 20.9 for the site itself.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. To check a production build:
+Open <http://localhost:3000>. Checks:
 
 ```bash
+npm test        # statistics, heap, search and gradient checks
+npm run lint
 npm run build
-npm start
 ```
-
-`npm run lint` runs ESLint.
-
-## Repository structure
-
-```
-.
-├── app/
-│   ├── layout.tsx                # Page shell with the navigation bar
-│   ├── page.tsx                  # Home
-│   ├── about/page.tsx
-│   ├── experience/page.tsx
-│   ├── projects/page.tsx
-│   ├── blog/page.tsx
-│   ├── blog/motivation-letter/page.tsx
-│   └── globals.css               # Tailwind import and base styles
-├── components/                   # Navbar, Container, ProjectCard
-├── public/                       # Portrait and static assets
-├── screenshots/                  # Images used in this README
-└── package.json
-```
-
-## Known limitations
-
-- **Project and skill cards are not linked yet.** The "View Project" links point to `#`.
-- **The "Other" menu item has no page** and leads to a 404.
-- **The navigation does not wrap on phone-sized screens.** The last menu item is cut off on a 390 px wide screen.
-- **No dark mode.** Dark-mode colours are defined in `globals.css`, but the page background is set to white in `layout.tsx`.
-- **Unused packages.** `framer-motion` and `react-icons` are installed but not used yet.

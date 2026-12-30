@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // These pages became chapters of the story on the home page.
+  redirects: async () => [
+    { source: "/about", destination: "/#about", permanent: false },
+    { source: "/experience", destination: "/#work", permanent: false },
+    { source: "/projects", destination: "/#work", permanent: false },
+  ],
 };
 
 export default nextConfig;
