@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import NetworkLab from "@/components/NetworkLab";
 import SearchLab from "@/components/SearchLab";
 import Story from "@/components/Story";
@@ -199,14 +198,17 @@ export default function Home() {
         <div className="about">
           <Image
             src="/profile.jpg"
-            width={2700}
-            height={2025}
+            width={2000}
+            height={1500}
             sizes="(min-width: 900px) 460px, 100vw"
             alt="Mischa Hartmann in profile, sitting on a meadow in front of wooded hills"
             className="portrait"
           />
           <div>
             <h2>The story is still being written.</h2>
+            <p className="lead">
+              I&apos;m looking for a part-time position as a data scientist alongside my studies.
+            </p>
             <p>
               Data can be as misleading as it is powerful. I want to do work where that difference
               matters, and I like explaining what I find to people who were not there when I found
@@ -221,9 +223,6 @@ export default function Home() {
                   {l.label}
                 </a>
               ))}
-              <Link className="text-link" href="/blog">
-                Writing
-              </Link>
             </div>
           </div>
         </div>

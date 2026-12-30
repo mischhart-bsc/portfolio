@@ -847,22 +847,20 @@ pre mark {
   margin-bottom: 20px;
 }
 
-.posts {
-  margin-top: 56px;
+.not-found .actions {
+  margin-top: 32px;
 }
 
-.posts a {
-  font-family: var(--sans);
-  font-size: 1.5rem;
-  font-weight: 640;
+.not-found svg {
+  fill: var(--navy);
+  margin-top: 40px;
+  width: 100%;
 }
 
-.letter > div {
-  margin-top: 56px;
-}
-
-.letter > div p + p {
-  margin-top: 1.2em;
+.not-found .here {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2.5;
 }
 
 /* ---------- Wide screens ---------- */

@@ -73,7 +73,6 @@ export default function Header() {
         <nav className="plain-nav" aria-label="Main">
           <Link href="/">Story</Link>
           <Link href="/#work">Work</Link>
-          <Link href="/blog">Writing</Link>
         </nav>
       )}
     </header>

@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     { source: "/about", destination: "/#about", permanent: false },
     { source: "/experience", destination: "/#work", permanent: false },
     { source: "/projects", destination: "/#work", permanent: false },
+    { source: "/blog/:path*", destination: "/", permanent: false },
   ],
 };
 
